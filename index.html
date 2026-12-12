@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bebek Carok Galaxy Bekasi | Bebek Goreng Khas Madura</title>
+<meta name="description" content="Bebek Carok Galaxy Bekasi — bebek goreng bumbu hitam khas Madura, digoreng sampai garing, sambal pedas pekat. Jl. Pulo Sirih Utama, Pekayon Jaya, Bekasi Selatan. Pesan via WhatsApp.">
+<meta property="og:title" content="Bebek Carok Galaxy Bekasi">
+<meta property="og:description" content="Bumbu Madura. Digoreng sampai garing.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://images.unsplash.com/photo-1544025162-d76694265947?w=1200&q=80">
+<meta name="theme-color" content="#0c0a08">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230c0a08'/%3E%3Crect x='4' y='4' width='92' height='92' fill='none' stroke='%23c6962f' stroke-width='3'/%3E%3Ctext x='50' y='64' text-anchor='middle' font-size='40' font-weight='700' fill='%23c6962f' font-family='Georgia'%3EBC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0c0a08;
+  --panel:#15110d;
+  --panel2:#1b150f;
+  --line:#352a1c;
+  --red:#8f2318;
+  --red-bright:#ad2d1f;
+  --gold:#c6962f;
+  --gold-dim:#8a6a24;
+  --cream:#ece1cc;
+  --muted:#a89a84;
+  --r-lg:22px;
+  --r-md:14px;
+  --sh-card:0 18px 34px -16px rgba(0,0,0,.6), 0 2px 6px -2px rgba(0,0,0,.4);
+  --sh-card-hover:0 24px 44px -16px rgba(0,0,0,.68), 0 4px 10px -2px rgba(0,0,0,.45);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--ink);
+  color:var(--cream);
+  font-family:'Lora',serif;
+  font-size:16.5px;
+  line-height:1.65;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+.container{width:min(1180px,92%);margin:0 auto;}
+h1,h2,h3{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.5px;font-weight:600;line-height:1.08;}
+.rule{width:64px;height:2px;background:var(--gold);border:none;}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto !important;transition:none !important;}}
+
+/* faint batik watermark, used sparingly */
+.batik-bg{position:absolute;inset:0;opacity:.045;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg fill='none' stroke='%23c6962f' stroke-width='1'%3E%3Ccircle cx='80' cy='80' r='46'/%3E%3Ccircle cx='80' cy='80' r='30'/%3E%3Cpath d='M0 80 L160 80 M80 0 L80 160'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:160px 160px;}
+
+/* ---------- NAV ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;justify-content:space-between;
+  padding:18px clamp(18px,4vw,48px);background:linear-gradient(to bottom, rgba(12,10,8,.85), transparent);
+  transition:background .3s;}
+.nav.solid{background:rgba(12,10,8,.96);border-bottom:1px solid var(--line);box-shadow:0 10px 30px -14px rgba(0,0,0,.6);}
+.nav-logo{display:flex;align-items:center;gap:12px;}
+.mark{width:40px;height:40px;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;
+  font-family:'Oswald',sans-serif;font-size:15px;color:var(--gold);flex-shrink:0;}
+.nav-logo .name{font-family:'Oswald',sans-serif;font-size:16px;letter-spacing:2px;color:var(--cream);}
+.nav-logo .name small{display:block;font-family:'Lora',serif;font-size:10.5px;letter-spacing:1px;color:var(--muted);text-transform:none;font-style:italic;}
+.nav-links{display:flex;gap:30px;}
+.nav-links a{font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:1.5px;color:var(--muted);
+  padding-bottom:4px;border-bottom:1px solid transparent;transition:color .25s,border-color .25s;}
+.nav-links a:hover{color:var(--gold);border-color:var(--gold);}
+.nav-cta{font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:1.5px;color:var(--ink);background:var(--gold);
+  padding:11px 20px;border:1px solid var(--gold);transition:background .25s,color .25s;}
+.nav-cta:hover{background:transparent;color:var(--gold);}
+.nav-toggle{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px;}
+.nav-toggle span{width:24px;height:2px;background:var(--cream);display:block;}
+.mobile-panel{display:none;}
+
+@media (max-width:860px){
+  .nav-links,.nav-cta{display:none;}
+  .nav-toggle{display:flex;}
+  .mobile-panel{position:fixed;top:0;right:0;bottom:0;width:min(78vw,340px);background:var(--panel);
+    border-left:1px solid var(--line);z-index:600;padding:90px 32px 40px;transform:translateX(100%);
+    transition:transform .4s cubic-bezier(.77,0,.18,1);display:flex;flex-direction:column;gap:22px;}
+  .mobile-panel.open{transform:translateX(0);}
+  .mobile-panel a{font-family:'Oswald',sans-serif;font-size:17px;letter-spacing:1px;color:var(--cream);
+    padding-bottom:10px;border-bottom:1px solid var(--line);}
+  .mobile-panel .nav-cta{display:inline-block;text-align:center;margin-top:10px;}
+  .scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:550;opacity:0;pointer-events:none;transition:opacity .3s;}
+  .scrim.open{opacity:1;pointer-events:auto;}
+}
+
+/* ---------- BUTTONS ---------- */
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:'Oswald',sans-serif;font-size:13.5px;
+  letter-spacing:1.5px;padding:15px 30px;border:1px solid var(--gold);cursor:pointer;background:transparent;
+  color:var(--cream);transition:background .25s,color .25s,transform .25s,box-shadow .25s;}
+.btn-solid{background:var(--red);border-color:var(--red);color:var(--cream);box-shadow:0 14px 26px -12px rgba(143,35,24,.7);}
+.btn-solid:hover{background:var(--red-bright);border-color:var(--red-bright);transform:translateY(-2px);box-shadow:0 18px 30px -12px rgba(143,35,24,.8);}
+.btn-gold{background:var(--gold);border-color:var(--gold);color:var(--ink);box-shadow:0 14px 26px -12px rgba(198,150,47,.55);}
+.btn-gold:hover{background:transparent;color:var(--gold);transform:translateY(-2px);}
+.btn-line:hover{background:var(--gold);color:var(--ink);transform:translateY(-2px);}
+
+/* ---------- SECTION INTRO (varied, not repeated eyebrow formula) ---------- */
+.intro-a{max-width:620px;margin-bottom:56px;}
+.intro-a h2{font-size:clamp(32px,5vw,50px);color:var(--cream);margin-bottom:18px;position:relative;padding-top:20px;}
+.intro-a h2::before{content:"";position:absolute;top:0;left:1px;width:46px;height:3px;background:var(--gold);}
+.intro-a p{color:var(--muted);font-size:16px;}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;background:var(--ink);overflow:hidden;
+  padding-top:90px;}
+.hero-blob{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0;}
+.hero-blob.b1{width:420px;height:420px;background:var(--red);opacity:.35;top:-80px;right:-60px;}
+.hero-blob.b2{width:380px;height:380px;background:var(--gold);opacity:.22;bottom:-100px;right:18%;}
+.hero-blob.b3{width:260px;height:260px;background:var(--red-bright);opacity:.18;top:40%;left:-80px;}
+.hero-grid{position:relative;z-index:5;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px;
+  min-height:calc(100vh - 90px);padding:40px 0 60px;}
+.hero-text .eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:'Oswald',sans-serif;font-size:12.5px;
+  letter-spacing:2.5px;color:var(--red-bright);margin-bottom:20px;}
+.hero-text .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red-bright);}
+.hero-text h1{font-size:clamp(38px,5.4vw,58px);color:var(--cream);margin-bottom:22px;max-width:560px;}
+.hero-text h1 .hl{color:var(--gold);}
+.hero-text p{font-family:'Lora',serif;font-size:16px;color:var(--muted);max-width:440px;margin-bottom:32px;}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:40px;}
+.hero-feature{display:flex;align-items:center;gap:14px;}
+.hero-feature .ic{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;display:flex;
+  align-items:center;justify-content:center;color:var(--gold);font-size:17px;flex-shrink:0;}
+.hero-feature span{font-size:13.5px;color:var(--muted);max-width:220px;line-height:1.4;}
+
+.hero-visual{position:relative;height:460px;display:flex;align-items:center;justify-content:center;}
+.hero-visual .ph-main{width:72%;aspect-ratio:1/1;border-radius:50%;object-fit:cover;
+  border:6px solid var(--panel2);box-shadow:0 30px 60px -20px rgba(0,0,0,.7);position:relative;z-index:4;}
+.hero-visual .ph-side{position:absolute;width:38%;aspect-ratio:3/4;object-fit:cover;border-radius:18px;
+  border:5px solid var(--panel2);box-shadow:0 20px 40px -14px rgba(0,0,0,.65);z-index:3;}
+.hero-visual .ph-side.s1{top:0;left:0;transform:rotate(-8deg);}
+.hero-visual .ph-side.s2{bottom:4%;right:0;transform:rotate(7deg);}
+.hero-visual .pin{position:absolute;z-index:6;background:var(--red);color:var(--cream);border:2px solid var(--gold);
+  border-radius:50%;width:92px;height:92px;display:flex;align-items:center;justify-content:center;text-align:center;
+  font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:1px;line-height:1.3;top:10%;right:2%;
+  box-shadow:0 14px 26px -10px rgba(0,0,0,.6);}
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr;gap:50px;padding-top:10px;}
+  .hero-visual{height:340px;order:-1;}
+  .hero-visual .ph-side{display:none;}
+  .hero-visual .ph-main{width:78%;}
+}
+
+/* ---------- STORY / BUMBU ---------- */
+.story{position:relative;padding:110px 0;background:var(--panel);overflow:hidden;}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.story-photo img{width:100%;aspect-ratio:3/4;object-fit:cover;}
+.story-text h2{font-size:clamp(30px,4.5vw,44px);color:var(--cream);margin-bottom:22px;max-width:420px;}
+.story-text > p{color:var(--muted);font-size:16px;max-width:440px;margin-bottom:34px;}
+.steps{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line);}
+.step{display:grid;grid-template-columns:50px 1fr;gap:18px;padding:20px 0;border-bottom:1px solid var(--line);}
+.step .no{font-family:'Oswald',sans-serif;color:var(--gold-dim);font-size:22px;}
+.step h4{font-family:'Oswald',sans-serif;font-size:16px;letter-spacing:1px;color:var(--cream);text-transform:uppercase;margin-bottom:4px;}
+.step p{font-size:14.5px;color:var(--muted);max-width:380px;}
+@media (max-width:860px){.story-grid{grid-template-columns:1fr;gap:36px;}.story-photo{order:-1;}}
+
+/* ---------- MENU ANDALAN ---------- */
+.signature{padding:110px 0 70px;background:var(--ink);}
+.sig-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+.sig-card{background:var(--panel2);position:relative;overflow:hidden;border-radius:var(--r-lg);
+  box-shadow:var(--sh-card);transition:transform .35s ease,box-shadow .35s ease;}
+.sig-card:hover{transform:translateY(-6px);box-shadow:var(--sh-card-hover);}
+.sig-card .ph{aspect-ratio:3/4;overflow:hidden;}
+.sig-card img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;filter:brightness(.85);}
+.sig-card:hover img{transform:scale(1.07);}
+.sig-card .info{padding:18px 20px 22px;}
+.sig-card .info h4{font-family:'Oswald',sans-serif;font-size:15px;letter-spacing:.5px;color:var(--cream);margin-bottom:6px;text-transform:none;}
+.sig-card .info span{font-family:'Oswald',sans-serif;font-size:14px;color:var(--gold);}
+@media (max-width:860px){.sig-grid{grid-template-columns:repeat(2,1fr);}}
+
+/* ---------- PAKET SPESIAL (promo cards) ---------- */
+.promo-section{padding:20px 0 100px;background:var(--ink);}
+.promo-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+.promo-card{position:relative;border-radius:var(--r-lg);overflow:hidden;min-height:260px;display:flex;
+  box-shadow:var(--sh-card);transition:transform .35s ease,box-shadow .35s ease;}
+.promo-card:hover{transform:translateY(-5px);box-shadow:var(--sh-card-hover);}
+.promo-card.c-red{background:linear-gradient(135deg,#40150e,#1c0a06);}
+.promo-card.c-gold{background:linear-gradient(135deg,#3d2b0c,#1c1406);}
+.promo-text{flex:1 1 56%;padding:32px 8px 32px 34px;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2;}
+.promo-label{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:2.5px;margin-bottom:14px;}
+.c-red .promo-label{color:#e59685;}
+.c-gold .promo-label{color:#ecd08f;}
+.promo-text h3{font-size:clamp(22px,3vw,28px);color:var(--cream);margin-bottom:10px;text-transform:none;}
+.promo-text p{font-family:'Lora',serif;font-size:14px;color:var(--muted);margin-bottom:18px;max-width:270px;}
+.promo-price{font-family:'Oswald',sans-serif;font-size:19px;color:var(--gold);margin-bottom:20px;}
+.promo-btn{display:inline-flex;align-items:center;gap:8px;font-family:'Oswald',sans-serif;font-size:12.5px;
+  letter-spacing:1.5px;padding:13px 22px;border-radius:40px;background:var(--cream);color:var(--ink);
+  width:max-content;transition:background .2s,color .2s;}
+.promo-btn:hover{background:var(--gold);}
+.promo-photo{flex:0 0 42%;position:relative;}
+.promo-photo img{width:100%;height:100%;object-fit:cover;}
+.promo-photo::before{content:"";position:absolute;inset:0;z-index:1;}
+.c-red .promo-photo::before{background:linear-gradient(to right,#40150e 0%,transparent 40%);}
+.c-gold .promo-photo::before{background:linear-gradient(to right,#3d2b0c 0%,transparent 40%);}
+@media (max-width:760px){
+  .promo-grid{grid-template-columns:1fr;}
+  .promo-card{flex-direction:column;min-height:0;}
+  .promo-photo{flex:0 0 160px;}
+  .promo-photo::before{background:linear-gradient(to bottom,var(--panel) 0%,transparent 30%) !important;}
+  .promo-text{padding:26px;}
+}
+
+/* ---------- MENU LENGKAP + PESANAN ---------- */
+.menu-section{padding:30px 0 110px;background:var(--ink);position:relative;}
+.menu-layout{display:grid;grid-template-columns:1.6fr 1fr;gap:50px;align-items:flex-start;}
+.tabs{display:flex;gap:10px;margin-bottom:46px;flex-wrap:wrap;}
+.tab{background:var(--panel2);border:1px solid var(--line);color:var(--muted);font-family:'Oswald',sans-serif;
+  font-size:12.5px;letter-spacing:1.5px;padding:10px 20px;border-radius:30px;cursor:pointer;
+  transition:color .2s,border-color .2s,background .2s;}
+.tab.active,.tab:hover{color:var(--ink);border-color:var(--gold);background:var(--gold);}
+.menu-cat{margin-bottom:48px;}
+.menu-cat .cat-head{display:flex;align-items:baseline;gap:14px;margin-bottom:20px;}
+.menu-cat .cat-head h3{font-family:'Oswald',sans-serif;font-size:19px;letter-spacing:1px;color:var(--cream);
+  text-transform:none;order:1;}
+.menu-cat .cat-head .cat-count{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:1px;color:var(--gold-dim);order:3;}
+.menu-cat .cat-head::after{content:"";flex:1;height:1px;background:var(--line);order:2;}
+.menu-scroll-wrap{position:relative;}
+.menu-scroll-wrap::after{content:"";position:absolute;top:0;right:0;bottom:14px;width:64px;pointer-events:none;
+  background:linear-gradient(to right, transparent, var(--ink) 92%);}
+.menu-scroll{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 4px 18px;
+  cursor:grab;scrollbar-width:none;-ms-overflow-style:none;}
+.menu-scroll::-webkit-scrollbar{display:none;}
+.menu-scroll.dragging{cursor:grabbing;scroll-snap-type:none;}
+.m-card{flex:0 0 198px;scroll-snap-align:start;background:var(--panel2);border-radius:var(--r-lg);
+  overflow:hidden;display:flex;flex-direction:column;user-select:none;box-shadow:var(--sh-card);
+  transition:transform .3s ease,box-shadow .3s ease;}
+.m-card:hover{transform:translateY(-5px);box-shadow:var(--sh-card-hover);}
+.m-card .ph{aspect-ratio:4/5;overflow:hidden;position:relative;}
+.m-card .ph img{width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none;
+  transition:transform .4s ease;}
+.m-card:hover .ph img{transform:scale(1.06);}
+.m-card .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(to top, rgba(12,10,8,.78) 0%, transparent 44%);}
+.m-card .price-badge{position:absolute;left:10px;bottom:10px;z-index:2;font-family:'Oswald',sans-serif;
+  font-size:13.5px;color:var(--gold);letter-spacing:.5px;}
+.m-card .body{padding:13px 14px 15px;}
+.m-card .m-name{font-family:'Lora',serif;font-size:13.5px;color:var(--cream);line-height:1.4;}
+.add-circle{width:32px;height:32px;border-radius:50%;background:var(--red);color:var(--cream);border:2px solid var(--panel2);
+  font-size:17px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:background .2s,transform .2s;flex-shrink:0;position:absolute;top:10px;right:10px;z-index:2;
+  box-shadow:0 6px 14px -4px rgba(0,0,0,.6);}
+.add-circle:hover{background:var(--red-bright);transform:scale(1.08);}
+.qty-stepper{display:flex;align-items:center;gap:7px;background:var(--ink);border:2px solid var(--panel2);
+  border-radius:20px;padding:4px 6px;flex-shrink:0;position:absolute;top:8px;right:8px;z-index:2;
+  box-shadow:0 6px 14px -4px rgba(0,0,0,.6);}
+.qty-stepper button{width:22px;height:22px;border-radius:50%;border:none;background:var(--red);color:#fff;
+  font-size:13px;line-height:1;cursor:pointer;}
+.qty-stepper span{min-width:14px;text-align:center;font-family:'Oswald',sans-serif;font-size:12.5px;color:var(--cream);}
+.menu-footnote{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.6;}
+
+.order-card{position:sticky;top:110px;background:var(--panel2);border:1px solid var(--line);padding:30px 26px;
+  border-radius:var(--r-lg);box-shadow:var(--sh-card);}
+.order-card h3{font-family:'Oswald',sans-serif;font-size:19px;letter-spacing:1px;color:var(--cream);margin-bottom:4px;}
+.order-card .sub{font-size:13px;color:var(--muted);font-style:italic;margin-bottom:18px;}
+.order-empty{font-size:13.5px;color:var(--muted);padding:14px 0;border-top:1px solid var(--line);}
+.order-item{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13.5px;
+  padding:10px 0;border-top:1px solid var(--line);}
+.order-item .oi-name{flex:1;color:var(--cream);}
+.order-item .oi-qty{display:flex;align-items:center;gap:8px;color:var(--muted);}
+.oi-qty button{width:20px;height:20px;border:1px solid var(--line);background:none;color:var(--cream);cursor:pointer;font-size:12px;}
+.order-total{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:16px;
+  border-top:1px solid var(--gold);font-family:'Oswald',sans-serif;font-size:18px;color:var(--cream);}
+.order-card .btn{width:100%;justify-content:center;margin-top:18px;}
+
+@media (max-width:860px){
+  .menu-layout{grid-template-columns:1fr;}
+  .order-card{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:400;max-height:80vh;overflow-y:auto;
+    transform:translateY(calc(100% - 60px));transition:transform .4s cubic-bezier(.77,0,.18,1);
+    border-width:1px 0 0 0;border-radius:var(--r-lg) var(--r-lg) 0 0;}
+  .order-card.open{transform:translateY(0);}
+  .order-handle{display:flex;justify-content:space-between;align-items:center;cursor:pointer;margin:-30px -26px 14px;
+    padding:18px 26px 14px;}
+}
+
+/* ---------- GALLERY ---------- */
+.gallery{padding:110px 0;background:var(--panel);}
+.gal-scroll{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:16px;cursor:grab;}
+.gal-scroll.dragging{cursor:grabbing;scroll-snap-type:none;}
+.gal-scroll::-webkit-scrollbar{height:6px;}
+.gal-scroll::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px;}
+.gal-item{position:relative;overflow:hidden;flex:0 0 min(320px,78vw);scroll-snap-align:start;border-radius:var(--r-md);
+  box-shadow:var(--sh-card);transition:transform .35s ease,box-shadow .35s ease;}
+.gal-item:hover{transform:translateY(-5px);box-shadow:var(--sh-card-hover);}
+.gal-item img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .6s ease;pointer-events:none;-webkit-user-drag:none;}
+.gal-item:hover img{transform:scale(1.04);}
+.gal-item .cap{position:absolute;left:0;right:0;bottom:0;padding:16px 20px;
+  background:linear-gradient(to top, rgba(0,0,0,.8), transparent);
+  font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:1px;color:var(--cream);}
+
+/* ---------- ULASAN ---------- */
+.reviews{padding:100px 0;background:var(--ink);}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:50px;}
+.rev{border-top:2px solid var(--gold);padding-top:22px;}
+.rev .q{font-size:17px;font-style:italic;color:var(--cream);margin-bottom:18px;}
+.rev .stars{color:var(--gold);font-size:13px;letter-spacing:2px;margin-bottom:8px;}
+.rev .who{font-family:'Oswald',sans-serif;font-size:12.5px;letter-spacing:1.5px;color:var(--muted);}
+@media (max-width:860px){.rev-grid{grid-template-columns:1fr;gap:40px;}}
+
+/* ---------- LOKASI ---------- */
+.location{padding:110px 0;background:var(--panel);}
+.loc-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:50px;align-items:stretch;}
+.loc-info h2{font-size:clamp(30px,4.5vw,44px);color:var(--cream);margin-bottom:20px;max-width:380px;}
+.status-line{display:flex;align-items:center;gap:10px;font-family:'Oswald',sans-serif;font-size:13px;
+  letter-spacing:1.5px;margin-bottom:26px;color:var(--muted);}
+.status-dot{width:8px;height:8px;border-radius:50%;background:var(--muted);}
+.status-line.open .status-dot{background:#7a9a5a;}
+.status-line.open{color:#9bbf7f;}
+.status-line.closed .status-dot{background:var(--red-bright);}
+.status-line.closed{color:#d08a7c;}
+.loc-row{display:flex;gap:16px;padding:16px 0;border-top:1px solid var(--line);}
+.loc-row strong{display:block;font-family:'Oswald',sans-serif;font-size:12.5px;letter-spacing:1.5px;color:var(--gold);margin-bottom:4px;}
+.loc-row span{font-size:14.5px;color:var(--muted);}
+.map-frame{border:1px solid var(--line);min-height:360px;width:100%;filter:grayscale(.3) invert(.9) contrast(.85) brightness(.95) hue-rotate(180deg);}
+@media (max-width:860px){.loc-grid{grid-template-columns:1fr;}}
+
+/* ---------- FOOTER ---------- */
+.foot-cta{position:relative;background:var(--panel);border-top:1px solid var(--line);
+  padding:64px 0;overflow:hidden;text-align:center;}
+.foot-cta .hero-blob{opacity:.25;}
+.foot-cta h2{position:relative;z-index:2;font-size:clamp(28px,5vw,44px);color:var(--cream);margin-bottom:14px;}
+.foot-cta p{position:relative;z-index:2;color:var(--muted);margin-bottom:26px;}
+.foot-cta .btn{position:relative;z-index:2;}
+footer{background:var(--ink);border-top:1px solid var(--line);padding:70px 0 26px;}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;}
+.foot-brand{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+.foot-brand .name{font-family:'Oswald',sans-serif;font-size:19px;letter-spacing:2px;color:var(--cream);}
+.foot-grid p{color:var(--muted);font-size:14px;max-width:320px;}
+.foot-grid h4{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:2px;color:var(--gold);margin-bottom:14px;}
+.foot-links{display:flex;flex-direction:column;gap:10px;}
+.foot-links a{font-size:14px;color:var(--muted);transition:color .2s;}
+.foot-links a:hover{color:var(--gold);}
+.foot-bottom{margin-top:56px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:20px;}
+@media (max-width:760px){.foot-grid{grid-template-columns:1fr;gap:30px;}}
+
+/* ---------- WA FLOAT ---------- */
+.wa-float{position:fixed;bottom:26px;right:26px;width:54px;height:54px;background:var(--panel2);
+  border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:20px;
+  color:var(--gold);z-index:300;transition:background .25s,color .25s;}
+.wa-float:hover{background:var(--gold);color:var(--ink);}
+
+/* reveal utility (single, deliberate — section-level only) */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-children.visible > *{opacity:1;transform:translateY(0);}
+.reveal-children > *{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease;}
+.reveal-children.visible > *:nth-child(1){transition-delay:.05s;}
+.reveal-children.visible > *:nth-child(2){transition-delay:.12s;}
+.reveal-children.visible > *:nth-child(3){transition-delay:.19s;}
+.reveal-children.visible > *:nth-child(4){transition-delay:.26s;}
+</style>
+</head>
+<body>
+
+<header class="nav" id="siteNav">
+  <a class="nav-logo" href="#beranda" aria-label="Bebek Carok Beranda">
+    <!-- Ganti .mark dengan <img src="assets/logo-bebek-carok.png" alt="Logo Bebek Carok" style="width:40px;height:40px;object-fit:contain;"> jika logo resmi sudah tersedia -->
+    <span class="mark">BC</span>
+    <span class="name">BEBEK CAROK<small>Galaxy, Bekasi</small></span>
+  </a>
+  <nav class="nav-links">
+    <a href="#bumbu">Bumbu</a><a href="#menu">Menu</a><a href="#suasana">Suasana</a><a href="#lokasi">Lokasi</a>
+  </nav>
+  <a class="nav-cta" href="https://wa.me/6282311467624?text=Halo%20Bebek%20Carok%2C%20saya%20mau%20pesan..." target="_blank" rel="noopener">Pesan Sekarang</a>
+  <button class="nav-toggle" id="navToggle" aria-label="Buka navigasi" aria-expanded="false"><span></span><span></span><span></span></button>
+</header>
+
+<div class="scrim" id="scrim"></div>
+<div class="mobile-panel" id="mobilePanel">
+  <a href="#bumbu">Bumbu</a><a href="#menu">Menu</a><a href="#suasana">Suasana</a><a href="#lokasi">Lokasi</a><a href="#kontak">Kontak</a>
+  <a class="btn btn-gold nav-cta" href="https://wa.me/6282311467624?text=Halo%20Bebek%20Carok%2C%20saya%20mau%20pesan..." target="_blank" rel="noopener">Pesan Sekarang</a>
+</div>
+
+<main>
+  <section class="hero" id="beranda">
+    <div class="hero-blob b1" aria-hidden="true"></div>
+    <div class="hero-blob b2" aria-hidden="true"></div>
+    <div class="hero-blob b3" aria-hidden="true"></div>
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <div class="eyebrow">BEBEK CAROK — GALAXY, BEKASI</div>
+        <h1>Bebek goreng panas, bumbu Madura yang <span class="hl">berani pedas</span>, siap untuk momen apa pun.</h1>
+        <p>Sambal pekat, kulit garing, daging yang tetap empuk di dalam. Racikan khas Madura yang kami jaga sejak pertama buka.</p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#menu">Pesan Sekarang</a>
+          <a class="btn btn-line" href="#menu">Lihat Menu</a>
+        </div>
+        <div class="hero-feature">
+          <div class="ic">⏱</div>
+          <span>Buka tiap hari sampai tengah malam — tinggal pilih menu, kami siapkan.</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img class="ph-side s1" loading="lazy" src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500&q=80" alt="Bumbu rempah khas Madura">
+        <img class="ph-main" loading="eager" src="https://images.unsplash.com/photo-1544025162-d76694265947?w=900&q=85" alt="Bebek goreng bumbu hitam khas Madura yang baru diangkat dari wajan">
+        <img class="ph-side s2" loading="lazy" src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=500&q=80" alt="Bebek digoreng garing di wajan panas">
+        <div class="pin">PEDAS<br>GURIH</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="story" id="bumbu">
+    <div class="batik-bg" aria-hidden="true"></div>
+    <div class="container story-grid reveal">
+      <div class="story-photo">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800&q=80" alt="Bumbu rempah khas Madura digiling kasar sebelum dimasak">
+      </div>
+      <div class="story-text">
+        <h2>Bumbu yang tidak diburu-buru.</h2>
+        <p>Bawang, laos, kemiri, dan cabai digiling kasar tiap pagi — bukan stok yang disimpan. Begitu masuk wajan panas, bumbu ini yang menentukan rasa akhir: pekat, bukan sekadar pedas.</p>
+        <div class="steps">
+          <div class="step"><div class="no">01</div><div><h4>Digiling kasar</h4><p>Rempah utuh ditumbuk, bukan diblender halus, agar teksturnya masih terasa di gigitan.</p></div></div>
+          <div class="step"><div class="no">02</div><div><h4>Digoreng panas</h4><p>Minyak dijaga suhunya supaya kulit garing tapi daging di dalamnya tidak kering.</p></div></div>
+          <div class="step"><div class="no">03</div><div><h4>Disajikan segera</h4><p>Langsung dari wajan ke meja — sambal dan kremes menyusul selagi masih panas.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="signature">
+    <div class="container">
+      <div class="intro-a reveal">
+        <h2>Menu andalan</h2>
+        <p>Lima sajian yang paling sering dipesan ulang pelanggan Galaxy.</p>
+      </div>
+    </div>
+    <div class="container">
+      <div class="sig-grid reveal-children">
+        <div class="sig-card"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1544025162-d76694265947?w=500&q=80" alt="Bebek Carok Jumbo bumbu hitam"></div><div class="info"><h4>Bebek Carok Jumbo Hitam</h4><span>Rp62.100</span></div></div>
+        <div class="sig-card"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=500&q=80" alt="Bebek Bakar Jumbo Carok"></div><div class="info"><h4>Bebek Bakar Jumbo Carok</h4><span>Rp72.900</span></div></div>
+        <div class="sig-card"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1547592180-85f173990554?w=500&q=80" alt="Ayam Carok bumbu hitam"></div><div class="info"><h4>Ayam Carok Bumbu Hitam</h4><span>Rp43.900</span></div></div>
+        <div class="sig-card"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=500&q=80" alt="Bebek Utuh Jumbo Laos untuk rombongan"></div><div class="info"><h4>Bebek Utuh Jumbo Laos</h4><span>Rp259.900</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="promo-section">
+    <div class="container">
+      <div class="promo-grid reveal-children">
+        <div class="promo-card c-red">
+          <div class="promo-text">
+            <span class="promo-label">PAKET HEMAT</span>
+            <h3>Bebek Paket Hemat</h3>
+            <p>Satu porsi bebek, nasi, dan sambal pilihan — pas untuk makan sendiri tanpa ribet.</p>
+            <span class="promo-price">Rp31.100</span>
+            <a class="promo-btn" href="https://wa.me/6282311467624?text=Halo%20Bebek%20Carok%2C%20saya%20mau%20pesan%20Bebek%20Paket%20Hemat." target="_blank" rel="noopener">Pesan Sekarang →</a>
+          </div>
+          <div class="promo-photo"><img loading="lazy" src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600&q=80" alt="Bebek Paket Hemat dengan nasi dan sambal"></div>
+        </div>
+        <div class="promo-card c-gold">
+          <div class="promo-text">
+            <span class="promo-label">PAKET KELUARGA</span>
+            <h3>Supremacy 3</h3>
+            <p>Paket spesial Bebek Carok porsi besar, cocok dinikmati beramai-ramai.</p>
+            <span class="promo-price">Rp201.000</span>
+            <a class="promo-btn" href="https://wa.me/6282311467624?text=Halo%20Bebek%20Carok%2C%20saya%20mau%20pesan%20paket%20Supremacy%203." target="_blank" rel="noopener">Pesan Sekarang →</a>
+          </div>
+          <div class="promo-photo"><img loading="lazy" src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=600&q=80" alt="Supremacy 3, paket keluarga Bebek Carok"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu-section" id="menu">
+    <div class="container">
+      <div class="intro-a reveal">
+        <h2>Daftar menu</h2>
+        <p>Pilih langsung dari daftar, tambahkan ke pesanan di sebelah, kirim ke WhatsApp saat sudah pas.</p>
+      </div>
+      <div class="menu-layout">
+        <div>
+          <div class="tabs" role="group" aria-label="Filter kategori menu">
+            <button class="tab active" data-filter="all">Semua</button>
+            <button class="tab" data-filter="bebek">Bebek</button>
+            <button class="tab" data-filter="ayam">Ayam</button>
+            <button class="tab" data-filter="nasi">Nasi</button>
+            <button class="tab" data-filter="tambahan">Tambahan</button>
+            <button class="tab" data-filter="minuman">Minuman</button>
+          </div>
+          <div id="board"></div>
+          <p class="menu-footnote">*Harga referensi katalog, bisa berbeda dari harga resmi cabang Galaxy. Konfirmasi lewat WhatsApp sebelum transfer atau bayar.</p>
+        </div>
+
+        <aside class="order-card" id="orderCard">
+          <div class="order-handle" id="orderHandle">
+            <h3 style="margin:0;">Pesanan Anda</h3>
+            <span id="orderCount" style="font-family:'Oswald',sans-serif;font-size:13px;color:var(--gold);">0 item</span>
+          </div>
+          <div class="sub">Isi dulu, kami konfirmasi lewat WhatsApp.</div>
+          <div id="orderList"><p class="order-empty">Belum ada item dipilih.</p></div>
+          <div class="order-total"><span>Total</span><span id="orderTotal">Rp0</span></div>
+          <button class="btn btn-gold" id="sendOrder">Kirim ke WhatsApp</button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery" id="suasana">
+    <div class="container">
+      <div class="intro-a reveal">
+        <h2>Suasana &amp; sajian</h2>
+        <p>Dari wajan panas sampai meja makan — begini rupa Bebek Carok Galaxy dari dekat.</p>
+      </div>
+      <div class="gal-scroll" id="galScroll">
+        <div class="gal-item"><img loading="lazy" src="https://images.unsplash.com/photo-1544025162-d76694265947?w=700&q=82" alt="Bebek goreng bumbu hitam disajikan dengan sambal"><span class="cap">Bumbu hitam, garing di luar</span></div>
+        <div class="gal-item"><img loading="lazy" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=700&q=80" alt="Suasana ruang makan restoran pada malam hari"><span class="cap">Ruang makan Galaxy</span></div>
+        <div class="gal-item"><img loading="lazy" src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=700&q=80" alt="Proses menggoreng bebek di wajan panas"><span class="cap">Digoreng di tempat</span></div>
+        <div class="gal-item"><img loading="lazy" src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=700&q=80" alt="Sambal dan pelengkap khas Carok"><span class="cap">Sambal favorit</span></div>
+        <div class="gal-item"><img loading="lazy" src="https://images.unsplash.com/photo-1547592180-85f173990554?w=700&q=80" alt="Hidangan khas Indonesia dengan sayuran pendamping"><span class="cap">Lauk pendamping</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reviews">
+    <div class="container">
+      <div class="intro-a reveal">
+        <h2>Yang pelanggan bilang</h2>
+        <p>Rata-rata 4,8/5 dari sekitar 4.940 ulasan Google.</p>
+      </div>
+      <div class="rev-grid reveal-children">
+        <article class="rev"><div class="stars">★★★★★</div><p class="q">"Bumbu hitamnya kuat banget, sambalnya bikin nambah nasi."</p><div class="who">PENGUNJUNG CABANG GALAXY</div></article>
+        <article class="rev"><div class="stars">★★★★★</div><p class="q">"Dagingnya empuk, kulitnya tetap garing meski dibawa pulang."</p><div class="who">PENGUNJUNG CABANG GALAXY</div></article>
+        <article class="rev"><div class="stars">★★★★★</div><p class="q">"Porsi jumbo-nya pas buat makan rame-rame sekeluarga."</p><div class="who">PENGUNJUNG CABANG GALAXY</div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="location" id="lokasi">
+    <div class="container loc-grid">
+      <div class="loc-info reveal">
+        <h2>Temukan kami di Galaxy.</h2>
+        <div class="status-line" id="statusLine"><span class="status-dot"></span><span id="statusText">Memeriksa jam buka...</span></div>
+        <div class="loc-row"><div><strong>Alamat</strong><span>Jl. Pulo Sirih Utama, RT.007/RW.013, Pekayon Jaya, Bekasi Selatan, Kota Bekasi, Jawa Barat 17147</span></div></div>
+        <div class="loc-row"><div><strong>Jam operasional</strong><span>Senin–Kamis &amp; Sabtu–Minggu: 09.00–00.00<br>Jumat: 09.00–11.00 &amp; 13.00–00.00</span></div></div>
+        <div class="loc-row"><div><strong>Telepon / WhatsApp</strong><span>0823-1146-7624</span></div></div>
+        <a class="btn btn-line" style="margin-top:20px;" href="https://www.google.com/maps/dir/?api=1&destination=Bebek+Carok+Grand+Galaxy+Bekasi" target="_blank" rel="noopener">Petunjuk Arah</a>
+      </div>
+      <iframe class="map-frame reveal" title="Peta lokasi Bebek Carok Grand Galaxy Bekasi" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Bebek+Carok+Grand+Galaxy+Bekasi&output=embed"></iframe>
+    </div>
+  </section>
+</main>
+
+<section class="foot-cta">
+  <div class="hero-blob b1" aria-hidden="true" style="top:-120px;left:10%;"></div>
+  <div class="hero-blob b2" aria-hidden="true" style="bottom:-140px;right:12%;"></div>
+  <div class="container">
+    <h2>Lapar sekarang?</h2>
+    <p>Isi nota di atas, atau langsung chat — kami siapkan selagi masih panas.</p>
+    <a class="btn btn-solid" href="https://wa.me/6282311467624?text=Halo%20Bebek%20Carok%2C%20saya%20mau%20pesan..." target="_blank" rel="noopener">Pesan via WhatsApp</a>
+  </div>
+</section>
+
+<footer id="kontak">
+  <div class="container foot-grid">
+    <div>
+      <div class="foot-brand"><span class="mark">BC</span><span class="name">BEBEK CAROK</span></div>
+      <p>Bumbu Madura, digoreng sampai garing. Temukan pengalaman makan Bebek Carok di kawasan Grand Galaxy, Bekasi — buka tiap hari, siap antar lewat WhatsApp.</p>
+      <div class="foot-links" style="margin-top:18px;">
+        <a href="https://www.instagram.com/bebekcarok/" target="_blank" rel="noopener">Instagram: @bebekcarok</a>
+        <a href="https://wa.me/6282311467624" target="_blank" rel="noopener">WhatsApp: 0823-1146-7624</a>
+      </div>
+    </div>
+    <div>
+      <h4>JELAJAHI</h4>
+      <div class="foot-links"><a href="#bumbu">Bumbu &amp; Proses</a><a href="#menu">Menu</a><a href="#suasana">Suasana</a><a href="#lokasi">Lokasi</a></div>
+    </div>
+    <div>
+      <h4>KUNJUNGI</h4>
+      <div class="foot-links">
+        <span style="color:var(--muted);font-size:14px;">Jl. Pulo Sirih Utama, Pekayon Jaya,<br>Bekasi Selatan, Jawa Barat 17147</span>
+        <a href="https://www.google.com/maps/dir/?api=1&destination=Bebek+Carok+Grand+Galaxy+Bekasi" target="_blank" rel="noopener">Petunjuk arah ↗</a>
+      </div>
+    </div>
+  </div>
+  <div class="container foot-bottom">
+    <span>© <span id="year"></span> Bebek Carok Galaxy Bekasi.</span>
+    <span>Dimasak dengan standar dapur sendiri.</span>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/6282311467624?text=Halo%20Bebek%20Carok%2C%20saya%20mau%20pesan..." target="_blank" rel="noopener" aria-label="Pesan melalui WhatsApp">✆</a>
+
+<script>
+/* ===== Data menu ===== */
+const menuItems = [
+  {n:"Bebek Matcha Hemat",p:33800,c:"bebek"},{n:"Supremacy 1",p:71000,c:"bebek"},
+  {n:"Supremacy 2",p:120000,c:"bebek"},{n:"Supremacy 3",p:201000,c:"bebek"},
+  {n:"Ala Carte Bebek Sedang Kremes Sambal Limau",p:51300,c:"bebek"},
+  {n:"Bebek Sedang Kremes Sambal Limau",p:52700,c:"bebek"},
+  {n:"Bebek Jumbo Kremes Sambal Limau",p:60800,c:"bebek"},
+  {n:"Bebek Ultimate Kremes Sambal Limau",p:74300,c:"bebek"},
+  {n:"Bebek Paket Hemat",p:31100,c:"bebek"},{n:"Bebek Sedang Hitam",p:45900,c:"bebek"},
+  {n:"SPESIAL Bebek Carok Jumbo Hitam",p:62100,c:"bebek"},{n:"Bebek Bakar Jumbo Carok",p:72900,c:"bebek"},
+  {n:"Bebek Carok Jumbo Laos",p:61500,c:"bebek"},{n:"Bebek Utuh Jumbo Laos",p:259900,c:"bebek"},
+  {n:"Ala Carte Bebek Carok Jumbo Laos",p:60100,c:"bebek"},{n:"Ala Carte Bebek Carok Jumbo Hitam",p:60100,c:"bebek"},
+  {n:"Ayam Matcha",p:47300,c:"ayam"},{n:"Ayam Kampung Laos",p:43900,c:"ayam"},
+  {n:"Ayam Carok Bumbu Hitam",p:43900,c:"ayam"},{n:"Ayam Carok Laos",p:43900,c:"ayam"},
+  {n:"Nasi Putih",p:7500,c:"nasi"},{n:"Nasi Kecombrang",p:10800,c:"nasi"},
+  {n:"Sambal Mangga",p:8100,c:"tambahan"},{n:"Bumbu Hitam",p:8100,c:"tambahan"},
+  {n:"Sambal Bawang",p:8100,c:"tambahan"},{n:"Bumbu Laos",p:8100,c:"tambahan"},
+  {n:"Kerupuk",p:9500,c:"tambahan"},{n:"Cah Kangkung",p:18900,c:"tambahan"},
+  {n:"Tahu Aci",p:21600,c:"tambahan"},{n:"Tahu Aci Cabe Garam",p:21600,c:"tambahan"},
+  {n:"Kulit Krenyes Carok",p:10800,c:"tambahan"},{n:"Martabak Ori (1 Pcs)",p:6800,c:"tambahan"},
+  {n:"Gorengan Nangka 1 Pcs",p:6800,c:"tambahan"},{n:"Martabak Ayam (1 Pcs)",p:10800,c:"tambahan"},
+  {n:"Es Susu Kurma",p:23000,c:"minuman"},{n:"Es Lychee Tea",p:14900,c:"minuman"},
+  {n:"Air Mineral",p:13500,c:"minuman"},{n:"Es Teh Tarik",p:23000,c:"minuman"},
+  {n:"Teh Pucuk",p:13500,c:"minuman"},{n:"Es Coklat Carok",p:16900,c:"minuman"},
+  {n:"Es Jeruk",p:18300,c:"minuman"},{n:"Es Teh Jumbo",p:21000,c:"minuman"},
+  {n:"Es Telasan Merah",p:23000,c:"minuman"},{n:"Es Timun",p:23000,c:"minuman"},
+  {n:"Es Telasan Biru",p:23000,c:"minuman"}
+];
+const catLabel = {bebek:"Bebek",ayam:"Ayam",nasi:"Nasi & Pelengkap",tambahan:"Tambahan",minuman:"Minuman"};
+const money = n => "Rp" + n.toLocaleString("id-ID");
+const foodPhotos = [
+  "photo-1544025162-d76694265947","photo-1555939594-58d7cb561ad1","photo-1512621776951-a57141f2eefd",
+  "photo-1547592180-85f173990554","photo-1540189549336-e6e99c3679fe","photo-1517248135467-4c7edcad34c4"
+];
+
+const board = document.getElementById("board");
+function cardFootHTML(item){
+  const qty = order.get(item.n)?.qty || 0;
+  if(qty <= 0){
+    return `<button class="add-circle" aria-label="Tambah ${item.n} ke pesanan" data-name="${item.n}" data-price="${item.p}">+</button>`;
+  }
+  return `<div class="qty-stepper" data-name="${item.n}">
+      <button data-act="minus">−</button><span>${qty}</span><button data-act="plus" data-price="${item.p}">+</button>
+    </div>`;
+}
+function renderBoard(filter){
+  board.innerHTML = "";
+  const cats = filter === "all" ? ["bebek","ayam","nasi","tambahan","minuman"] : [filter];
+  cats.forEach(cat=>{
+    const items = menuItems.filter(x=>x.c===cat);
+    if(!items.length) return;
+    const wrap = document.createElement("div");
+    wrap.className = "menu-cat";
+    wrap.innerHTML = `<div class="cat-head"><h3>${catLabel[cat]}</h3><span class="cat-count">${items.length} menu</span></div>
+      <div class="menu-scroll-wrap"><div class="menu-scroll" data-scroll></div></div>`;
+    board.appendChild(wrap);
+    const scroll = wrap.querySelector("[data-scroll]");
+    items.forEach((item,i)=>{
+      const photo = foodPhotos[i % foodPhotos.length];
+      const card = document.createElement("div");
+      card.className = "m-card";
+      card.dataset.name = item.n;
+      card.innerHTML = `
+        <div class="ph">
+          <img loading="lazy" src="https://images.unsplash.com/${photo}?auto=format&fit=crop&w=420&q=75" alt="${item.n}">
+          <span class="price-badge">${money(item.p)}</span>
+          ${cardFootHTML(item)}
+        </div>
+        <div class="body"><div class="m-name">${item.n}</div></div>`;
+      scroll.appendChild(card);
+    });
+    enableDragScroll(scroll);
+  });
+}
+document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{
+  document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  renderBoard(btn.dataset.filter);
+}));
+
+/* ===== Pesanan ===== */
+const order = new Map();
+const orderList = document.getElementById("orderList");
+const orderTotal = document.getElementById("orderTotal");
+const orderCount = document.getElementById("orderCount");
+
+function syncCardFeet(){
+  menuItems.forEach(item=>{
+    const ph = board.querySelector(`.m-card[data-name="${CSS.escape(item.n)}"] .ph`);
+    if(!ph) return;
+    const existing = ph.querySelector(".add-circle, .qty-stepper");
+    if(existing) existing.remove();
+    ph.insertAdjacentHTML("beforeend", cardFootHTML(item));
+  });
+}
+function renderOrder(){
+  if(order.size === 0){
+    orderList.innerHTML = '<p class="order-empty">Belum ada item dipilih.</p>';
+  } else {
+    orderList.innerHTML = "";
+    order.forEach((item,name)=>{
+      const row = document.createElement("div");
+      row.className = "order-item";
+      row.innerHTML = `
+        <span class="oi-name">${name}</span>
+        <div class="oi-qty">
+          <button data-act="minus" data-name="${name}">−</button>
+          <span>${item.qty}</span>
+          <button data-act="plus" data-name="${name}">+</button>
+        </div>
+        <span>${money(item.price*item.qty)}</span>`;
+      orderList.appendChild(row);
+    });
+  }
+  let total = 0, count = 0;
+  order.forEach(i=>{total += i.price*i.qty; count += i.qty;});
+  orderTotal.textContent = money(total);
+  orderCount.textContent = count + " item";
+  syncCardFeet();
+}
+renderBoard("all");
+renderOrder();
+
+board.addEventListener("click", e=>{
+  const addBtn = e.target.closest(".add-circle");
+  if(addBtn){
+    const name = addBtn.dataset.name, price = Number(addBtn.dataset.price);
+    order.set(name, {price, qty:1});
+    renderOrder();
+    return;
+  }
+  const stepBtn = e.target.closest(".qty-stepper button");
+  if(stepBtn){
+    const name = stepBtn.closest(".qty-stepper").dataset.name;
+    const item = order.get(name);
+    if(stepBtn.dataset.act === "plus") item.qty++;
+    else { item.qty--; if(item.qty<=0) order.delete(name); }
+    renderOrder();
+  }
+});
+orderList.addEventListener("click", e=>{
+  const btn = e.target.closest("button[data-act]");
+  if(!btn) return;
+  const name = btn.dataset.name;
+  const item = order.get(name);
+  if(btn.dataset.act === "plus") item.qty++;
+  else { item.qty--; if(item.qty<=0) order.delete(name); }
+  renderOrder();
+});
+document.getElementById("sendOrder").addEventListener("click", ()=>{
+  if(order.size === 0){
+    window.open("https://wa.me/6282311467624?text="+encodeURIComponent("Halo Bebek Carok, saya mau pesan..."),"_blank","noopener");
+    return;
+  }
+  let lines = ["Halo Bebek Carok, saya mau pesan:"];
+  let total = 0;
+  order.forEach((item,name)=>{
+    lines.push(`- ${name} x${item.qty} = ${money(item.price*item.qty)}`);
+    total += item.price*item.qty;
+  });
+  lines.push(`Total: ${money(total)}`);
+  lines.push("Mohon konfirmasi ketersediaan & total akhirnya ya. Terima kasih!");
+  window.open("https://wa.me/6282311467624?text="+encodeURIComponent(lines.join("\n")),"_blank","noopener");
+});
+
+document.getElementById("orderHandle").addEventListener("click", ()=>{
+  if(window.innerWidth <= 860) document.getElementById("orderCard").classList.toggle("open");
+});
+
+/* ===== Nav mobile ===== */
+const navToggle = document.getElementById("navToggle");
+const mobilePanel = document.getElementById("mobilePanel");
+const scrim = document.getElementById("scrim");
+function toggleNav(){
+  const open = mobilePanel.classList.toggle("open");
+  scrim.classList.toggle("open", open);
+  navToggle.setAttribute("aria-expanded", open);
+}
+navToggle.addEventListener("click", toggleNav);
+scrim.addEventListener("click", toggleNav);
+mobilePanel.querySelectorAll("a").forEach(a=>a.addEventListener("click", ()=>{
+  mobilePanel.classList.remove("open"); scrim.classList.remove("open");
+}));
+
+/* nav solid background on scroll */
+const siteNav = document.getElementById("siteNav");
+window.addEventListener("scroll", ()=>{ siteNav.classList.toggle("solid", window.scrollY > 40); });
+
+/* ===== Buka/Tutup otomatis ===== */
+function updateStatus(){
+  const now = new Date();
+  const day = now.getDay();
+  const minutes = now.getHours()*60 + now.getMinutes();
+  let open;
+  if(day === 5){
+    open = (minutes >= 9*60 && minutes < 11*60) || (minutes >= 13*60 && minutes < 24*60);
+  } else {
+    open = minutes >= 9*60 && minutes < 24*60;
+  }
+  const line = document.getElementById("statusLine");
+  const text = document.getElementById("statusText");
+  line.classList.remove("open","closed");
+  if(open){ line.classList.add("open"); text.textContent = "Buka sekarang"; }
+  else { line.classList.add("closed"); text.textContent = "Tutup — buka lagi jam 09.00"; }
+}
+updateStatus();
+setInterval(updateStatus, 60000);
+
+/* ===== Drag-to-scroll untuk baris kartu (menu & galeri) ===== */
+function enableDragScroll(el){
+  let isDown=false, startX=0, scrollStart=0, moved=false;
+  el.addEventListener("pointerdown", e=>{
+    isDown=true; moved=false; el.classList.add("dragging");
+    startX = e.clientX; scrollStart = el.scrollLeft;
+    el.setPointerCapture(e.pointerId);
+  });
+  el.addEventListener("pointermove", e=>{
+    if(!isDown) return;
+    const dx = e.clientX - startX;
+    if(Math.abs(dx) > 4) moved = true;
+    el.scrollLeft = scrollStart - dx;
+  });
+  function end(){ isDown=false; el.classList.remove("dragging"); }
+  el.addEventListener("pointerup", end);
+  el.addEventListener("pointerleave", end);
+  el.addEventListener("click", e=>{ if(moved){ e.preventDefault(); e.stopPropagation(); } }, true);
+}
+enableDragScroll(document.getElementById("galScroll"));
+
+/* ===== Reveal on scroll (section-level, single deliberate entrance) ===== */
+const observer = new IntersectionObserver(entries=>entries.forEach(entry=>{
+  if(entry.isIntersecting){ entry.target.classList.add("visible"); observer.unobserve(entry.target); }
+}), {threshold:.15});
+document.querySelectorAll(".reveal, .reveal-children").forEach(el=>observer.observe(el));
+
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

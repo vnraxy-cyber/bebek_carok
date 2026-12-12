@@ -1,0 +1,163 @@
+:root{--red:#a51f27;--red2:#c52d32;--ink:#171515;--cream:#fff8ee;--paper:#f5eee5;--gold:#e4a33b;--muted:#756d66;--white:#fff;--line:rgba(23,21,21,.12);--shadow:0 18px 50px rgba(38,22,15,.12);--radius:22px}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{font-family:"DM Sans",sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;overflow-x:hidden}
+    img{display:block;width:100%;object-fit:cover}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .container{width:min(1160px,calc(100% - 40px));margin:auto}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--red);font-weight:800;letter-spacing:.15em;text-transform:uppercase;font-size:.72rem}
+    .eyebrow:before{content:"";width:28px;height:2px;background:var(--gold)}
+    .section-head{max-width:680px;margin-bottom:34px}
+    .section-head h2{font:700 clamp(2.1rem,5vw,3.5rem)/1.05 "Oswald",sans-serif;text-transform:uppercase;margin:12px 0;color:var(--ink)}
+    .section-head p{color:var(--muted);max-width:570px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;padding:14px 22px;font-weight:800;transition:.25s;cursor:pointer}
+    .btn-red{background:var(--red);color:white;box-shadow:0 10px 25px rgba(165,31,39,.22)}
+    .btn-red:hover{background:var(--red2);transform:translateY(-3px)}
+    .btn-light{background:var(--cream);color:var(--ink)}
+    .btn-light:hover{background:white;transform:translateY(-3px)}
+    .btn-outline{border:1px solid rgba(255,255,255,.5);color:white;background:transparent}
+    .btn-outline:hover{background:white;color:var(--ink)}
+    /* NAVBAR */
+    .navbar{position:sticky;top:0;z-index:1000;background:rgba(255,248,238,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    .nav-inner{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:10px;min-width:max-content}
+    .brand-mark{width:43px;height:43px;border-radius:13px;background:var(--red);color:white;display:grid;place-items:center;font:700 1.05rem "Oswald";box-shadow:inset 0 -4px 0 rgba(0,0,0,.14);border:2px solid var(--gold)}
+    .brand-name{font:700 1.18rem/1 "Oswald";letter-spacing:.02em;text-transform:uppercase}
+    .brand-name small{display:block;font:700 .57rem "DM Sans";letter-spacing:.22em;color:var(--red);margin-top:5px}
+    .nav-links{display:flex;align-items:center;gap:25px}
+    .nav-links a{font-size:.88rem;font-weight:700;color:#514943;transition:.2s}
+    .nav-links a:hover{color:var(--red)}
+    .nav-cta{padding:11px 17px;font-size:.83rem}
+    .menu-toggle{display:none;background:none;border:0;font-size:1.7rem;color:var(--ink);cursor:pointer}
+    /* HERO */
+    .hero{min-height:660px;display:flex;align-items:center;position:relative;color:white;background:#241815;isolation:isolate;overflow:hidden}
+    .hero:before{content:"";position:absolute;inset:0;z-index:-2;background:url("https://images.unsplash.com/photo-1544025162-d76694265947?w=2000&q=88") center 54%/cover no-repeat;transform:scale(1.02)}
+    .hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(16,12,11,.88) 0%,rgba(20,14,12,.68) 48%,rgba(20,14,12,.22) 100%),linear-gradient(0deg,rgba(10,8,7,.4),transparent 45%)}
+    .hero-content{padding:105px 0 120px;max-width:720px}
+    .hero-kicker{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);backdrop-filter:blur(8px);padding:8px 13px;border-radius:99px;font-size:.75rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+    .hero-kicker span{color:var(--gold)}
+    .hero h1{font:700 clamp(3.3rem,8vw,6.7rem)/.96 "Oswald",sans-serif;text-transform:uppercase;letter-spacing:-.025em;margin:25px 0 20px}
+    .hero h1 em{font-style:normal;color:#f2b34f}
+    .hero p{font-size:clamp(1rem,2vw,1.15rem);color:rgba(255,255,255,.82);max-width:530px;margin-bottom:30px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+    .hero-stamp{position:absolute;right:max(6%,calc((100vw - 1160px)/2));bottom:55px;width:130px;height:130px;border:1px dashed rgba(255,255,255,.65);border-radius:50%;display:grid;place-items:center;text-align:center;transform:rotate(9deg);font:600 1rem/1.1 "Oswald";text-transform:uppercase;color:white;background:rgba(165,31,39,.82);box-shadow:0 10px 35px #0004}
+    .hero-stamp strong{display:block;color:#ffd17d;font-size:1.6rem}
+    /* ABOUT */
+    .about{padding:105px 0;background:var(--cream)}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+    .about-photo{position:relative}
+    .about-photo img{height:500px;border-radius:var(--radius);box-shadow:var(--shadow)}
+    .photo-tag{position:absolute;left:-18px;bottom:24px;background:var(--red);color:white;padding:17px 22px;border-radius:16px;font:600 1.15rem "Oswald";text-transform:uppercase;box-shadow:var(--shadow)}
+    .about-copy h2{font:700 clamp(2.3rem,5vw,3.8rem)/1.02 "Oswald";text-transform:uppercase;margin:13px 0 20px}
+    .about-copy h2 span{color:var(--red)}
+    .about-copy>p{color:var(--muted);margin-bottom:25px}
+    .feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin-top:28px}
+    .feature{display:flex;gap:13px;align-items:flex-start}
+    .feature-icon{width:43px;height:43px;flex:0 0 43px;border-radius:13px;background:#f3e1d3;display:grid;place-items:center;font-size:1.25rem}
+    .feature strong{display:block;font-size:.94rem;margin:1px 0 3px}
+    .feature small{color:var(--muted);font-size:.8rem;line-height:1.45;display:block}
+    /* MARQUEE */
+    .marquee{overflow:hidden;background:var(--red);color:white;padding:14px 0;border-block:5px solid var(--gold)}
+    .marquee-track{display:flex;gap:35px;width:max-content;animation:marquee 28s linear infinite;font:600 1.05rem "Oswald";letter-spacing:.12em;text-transform:uppercase}
+    .marquee-track span{white-space:nowrap}.marquee-track b{color:#f5bd65}
+    @keyframes marquee{to{transform:translateX(-50%)}}
+    /* MENU */
+    .menu-section{padding:105px 0;background:#f0e7dc}
+    .menu-top{display:flex;justify-content:space-between;gap:25px;align-items:end;margin-bottom:32px}
+    .menu-top .section-head{margin:0}
+    .menu-note{font-size:.76rem;color:var(--muted);max-width:265px;text-align:right}
+    .filters{display:flex;gap:9px;flex-wrap:wrap;margin:30px 0}
+    .filter-btn{border:1px solid rgba(23,21,21,.15);background:transparent;padding:9px 16px;border-radius:99px;font-weight:800;font-size:.82rem;color:#62574f;cursor:pointer;transition:.2s}
+    .filter-btn.active,.filter-btn:hover{background:var(--red);border-color:var(--red);color:white}
+    .menu-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .menu-card{background:white;border-radius:18px;overflow:hidden;box-shadow:0 8px 25px rgba(43,27,16,.06);transition:.28s;display:flex;flex-direction:column}
+    .menu-card:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
+    .menu-card[hidden]{display:none}
+    .menu-image{height:160px;position:relative;overflow:hidden;background:#ddd}
+    .menu-image img{height:100%;transition:transform .5s}
+    .menu-card:hover .menu-image img{transform:scale(1.07)}
+    .menu-label{position:absolute;top:12px;left:12px;background:var(--gold);color:#29190f;border-radius:99px;padding:5px 9px;font-size:.65rem;font-weight:900;text-transform:uppercase}
+    .menu-info{padding:16px;display:flex;flex-direction:column;flex:1}
+    .menu-info h3{font:600 1.13rem/1.2 "Oswald";margin-bottom:7px}
+    .menu-info p{font-size:.78rem;color:var(--muted);line-height:1.45;flex:1}
+    .menu-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:15px}
+    .price{font-weight:900;color:var(--red);font-size:.92rem}
+    .order-mini{border:0;background:#f7e9e2;color:var(--red);border-radius:50%;width:34px;height:34px;font-size:1rem;cursor:pointer;transition:.2s}
+    .order-mini:hover{background:var(--red);color:white}
+    .price-disclaimer{margin-top:22px;padding:13px 16px;border-left:3px solid var(--gold);background:#fff9f0;color:#756d66;font-size:.78rem;border-radius:0 10px 10px 0}
+    /* GALLERY */
+    .gallery{padding:105px 0;background:var(--ink);color:white}
+    .gallery .section-head h2{color:white}
+    .gallery .section-head p{color:#b9b0a8}
+    .gallery-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:220px 220px;gap:14px}
+    .gallery-item{position:relative;border-radius:17px;overflow:hidden;cursor:pointer;background:#332b25}
+    .gallery-item:first-child{grid-row:span 2}
+    .gallery-item img{height:100%;transition:.45s}
+    .gallery-item:hover img{transform:scale(1.07);opacity:.8}
+    .gallery-item:after{content:"Lihat foto ↗";position:absolute;bottom:15px;left:16px;color:white;font-weight:800;font-size:.8rem;text-shadow:0 2px 8px #000}
+    /* TESTIMONI */
+    .reviews{padding:100px 0;background:var(--cream)}
+    .review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .review{background:white;border:1px solid var(--line);border-radius:19px;padding:25px;box-shadow:0 10px 30px rgba(30,20,10,.04)}
+    .stars{color:#e5a12f;letter-spacing:3px;font-size:1rem}
+    .review p{color:#625b55;margin:14px 0 20px;font-size:.93rem}
+    .review strong{font-size:.86rem}
+    .review small{display:block;color:#999;font-size:.72rem;margin-top:3px}
+    .rating-line{display:flex;align-items:center;gap:14px;margin-top:20px;padding:16px 18px;background:#f5e9dc;border-radius:14px;width:max-content;max-width:100%}
+    .rating-line b{font:700 2rem "Oswald";color:var(--red)}
+    .rating-line span{font-size:.78rem;color:var(--muted)}
+    /* LOCATION */
+    .location{padding:100px 0;background:#eee4d8}
+    .location-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:35px;align-items:stretch}
+    .location-card{background:var(--ink);color:white;border-radius:22px;padding:34px}
+    .location-card h2{font:700 2.6rem/1 "Oswald";text-transform:uppercase;margin:12px 0 22px}
+    .info-row{display:flex;gap:13px;padding:15px 0;border-bottom:1px solid #ffffff24}
+    .info-row:last-of-type{border:0}
+    .info-ico{font-size:1.25rem;color:var(--gold)}
+    .info-row strong{display:block;font-size:.86rem}
+    .info-row span{display:block;color:#c5bbb3;font-size:.82rem;margin-top:3px}
+    .location-card .btn{margin-top:20px}
+    .map-frame{border:0;width:100%;height:100%;min-height:440px;border-radius:22px;box-shadow:var(--shadow);filter:saturate(.82)}
+    /* FOOTER */
+    footer{background:#100f0f;color:white;padding:65px 0 25px}
+    .footer-top{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:45px;padding-bottom:45px}
+    .footer-brand .brand-name{font-size:1.5rem}
+    .footer-brand p{color:#aaa19a;font-size:.86rem;max-width:320px;margin-top:17px}
+    footer h4{font:600 1.1rem "Oswald";text-transform:uppercase;margin-bottom:16px;color:#f0b65d}
+    .footer-links{display:grid;gap:9px;color:#bcb4ad;font-size:.85rem}
+    .footer-links a:hover{color:white}
+    .footer-bottom{border-top:1px solid #ffffff1c;padding-top:20px;display:flex;justify-content:space-between;gap:15px;color:#817a75;font-size:.75rem}
+    .floating-wa{position:fixed;right:22px;bottom:22px;z-index:900;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#20bd66;color:white;font-size:1.7rem;box-shadow:0 8px 25px #0004;transition:.25s}
+    .floating-wa:hover{transform:translateY(-5px) scale(1.04)}
+    /* LIGHTBOX */
+    .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:2000;display:none;align-items:center;justify-content:center;padding:25px}
+    .lightbox.open{display:flex}
+    .lightbox img{max-width:min(100%,1000px);max-height:85vh;width:auto;border-radius:12px}
+    .lightbox button{position:absolute;top:20px;right:25px;border:0;background:white;border-radius:50%;width:42px;height:42px;font-size:1.4rem;cursor:pointer}
+    .reveal{opacity:0;transform:translateY(25px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.visible{opacity:1;transform:none}
+    @media(max-width:980px){.nav-links{gap:14px}.nav-links a{font-size:.8rem}.menu-grid{grid-template-columns:repeat(3,1fr)}.hero-stamp{right:5%;width:105px;height:105px}.about-grid{gap:40px}.gallery-grid{grid-template-rows:190px 190px}}
+    @media(max-width:760px){
+      .container{width:min(100% - 32px,560px)}
+      .nav-inner{height:68px}.menu-toggle{display:block}.nav-cta{display:none}
+      .nav-links{display:none;position:absolute;top:68px;left:0;right:0;background:var(--cream);padding:18px 24px 24px;border-bottom:1px solid var(--line);box-shadow:0 15px 25px #0001;flex-direction:column;align-items:stretch;gap:0}
+      .nav-links.open{display:flex}.nav-links a{padding:12px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+      .hero{min-height:650px}.hero:after{background:linear-gradient(90deg,rgba(16,12,11,.86),rgba(16,12,11,.48)),linear-gradient(0deg,rgba(10,8,7,.45),transparent)}
+      .hero-content{padding:90px 0 115px}.hero h1{font-size:clamp(3.25rem,15vw,5.3rem)}
+      .hero-stamp{width:84px;height:84px;right:18px;bottom:18px;font-size:.68rem}.hero-stamp strong{font-size:1.1rem}
+      .about,.menu-section,.gallery,.reviews,.location{padding:75px 0}
+      .about-grid,.location-grid{grid-template-columns:1fr;gap:35px}
+      .about-photo{order:2}.about-photo img{height:350px}.photo-tag{left:10px}
+      .feature-grid{gap:18px}
+      .menu-top{display:block}.menu-note{text-align:left;margin-top:14px;max-width:100%}
+      .menu-grid{grid-template-columns:repeat(2,1fr);gap:12px}.menu-image{height:130px}.menu-info{padding:13px}.menu-info h3{font-size:1.02rem}
+      .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:210px 155px 155px}
+      .gallery-item:first-child{grid-row:auto;grid-column:span 2}
+      .review-grid{grid-template-columns:1fr}
+      .map-frame{min-height:340px}
+      .footer-top{grid-template-columns:1fr 1fr;gap:30px}.footer-brand{grid-column:span 2}
+      .footer-bottom{flex-direction:column}
+    }
+    @media(max-width:390px){.menu-grid{grid-template-columns:1fr 1fr}.menu-image{height:110px}.menu-info p{font-size:.73rem}.menu-info h3{font-size:.95rem}.feature-grid{grid-template-columns:1fr}.hero-actions .btn{width:100%}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
